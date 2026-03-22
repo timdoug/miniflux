@@ -37,6 +37,7 @@ func (h *handler) renderAPIKeysPage(w http.ResponseWriter, r *http.Request, user
 	view.Set("user", user)
 	navMetadata, _ := h.store.GetNavMetadata(user.ID)
 	view.Set("countUnread", navMetadata.CountUnread)
+	view.Set("countStarred", navMetadata.CountStarred)
 	view.Set("countErrorFeeds", navMetadata.CountErrorFeeds)
 
 	view.HTML(w, r, "api_keys")
